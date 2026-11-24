@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkt-Katalog – Versandhandel Tran</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #262626; overflow: hidden; font-family: system-ui, sans-serif; color: #ccc; }
+  #book { position: absolute; inset: 0; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<div id="loading">Đang tải…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+  const TOTAL = 26;                 // số trang
+  const PAGE_W = 1200, PAGE_H = 1698; // kích thước ảnh trang (A4)
+  const pages = Array.from({ length: TOTAL }, (_, i) =>
+    "pages/p-" + String(i + 1).padStart(2, "0") + ".jpg");
+
+  const flip = new St.PageFlip(document.getElementById("book"), {
+    width: PAGE_W, height: PAGE_H,
+    size: "stretch",
+    minWidth: 200, maxWidth: 2400,
+    minHeight: 280, maxHeight: 3400,
+    showCover: true,
+    drawShadow: true,
+    maxShadowOpacity: 0.5,
+    flippingTime: 900,
+    usePortrait: true,
+    mobileScrollSupport: false,
+    swipeDistance: 20
+  });
+  flip.loadFromImages(pages);
+  flip.on("init", () => document.getElementById("loading").remove());
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") flip.flipNext();
+    if (e.key === "ArrowLeft") flip.flipPrev();
+  });
+</script>
+</body>
+</html>
